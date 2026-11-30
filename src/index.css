@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #09090f;
-  --color-panel: #171522;
-  --color-violet: #a78bfa;
-  --color-lime: #c4f56a;
-  --color-fg: #f4f1fa;
-  --color-muted: #a1a1aa;
+  --color-ink: #080c14;
+  --color-panel: #111827;
+  --color-violet: #8b5cf6;
+  --color-lime: #60a5fa;
+  --color-fg: #f8fafc;
+  --color-muted: #9ca3af;
 
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;

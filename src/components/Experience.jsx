@@ -4,7 +4,7 @@ import { experience } from '../data/portfolioData.js'
 
 export default function Experience() {
   return (
-    <AnimatedSection id="experience" index="03" eyebrow="Experience" title={<>Where I&apos;ve <span className="text-violet">worked.</span></>}>
+    <AnimatedSection id="experience" index="04" eyebrow="Experience" title={<>Where I&apos;ve <span className="text-violet">worked.</span></>}>
       <ol className="relative ml-3 border-l border-white/10 sm:ml-6">
         {experience.map((job) => (
           <motion.li

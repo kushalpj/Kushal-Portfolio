@@ -15,30 +15,30 @@ export const profile = {
   // Place the resume PDF at /public/resume.pdf (see README).
   resume: '/resume.pdf',
   roles: [
-    'Software Developer',
-    'Python Developer',
+    'Front-End Developer',
     'React Developer',
-    'Machine Learning Enthusiast',
   ],
   heroText:
-    "I'm a Computer Science and Design Engineering graduate passionate about building useful web applications, intelligent systems, and modern digital experiences.",
+    "I'm a passionate developer focused on building responsive, user-friendly web applications and modern websites. I enjoy transforming ideas into practical digital experiences using React and modern web technologies.",
 }
 
 export const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
+  { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'process', label: 'Process' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]
 
 export const about = {
   paragraphs: [
-    "I'm a Computer Science and Design Engineering graduate from ATME College of Engineering. I enjoy developing responsive web applications, exploring backend technologies, and experimenting with machine learning solutions.",
-    'My technical foundation includes Python, Django, React, JavaScript, HTML, CSS, MySQL, and SQL.',
-    'I enjoy solving problems, learning new technologies, and transforming ideas into practical applications.',
+    "I am a Computer Science and Design Engineering graduate with a strong interest in frontend development and creating modern, responsive web applications.",
+    'I enjoy turning ideas into practical digital experiences with React and JavaScript, while applying my Python and Django knowledge to understand complete application workflows.',
+    'I am a continuous learner who values clean code, thoughtful problem-solving, usability, and improving with every project.',
   ],
   facts: [
     { label: 'Degree', value: 'B.E. Computer Science and Design Engineering' },

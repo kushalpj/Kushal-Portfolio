@@ -185,7 +185,7 @@ function ProjectCard({ p, i }) {
 
 export default function Projects() {
   return (
-    <AnimatedSection id="projects" index="04" eyebrow="Selected work" title={<>Projects that <span className="text-lime">ship.</span></>}>
+    <AnimatedSection id="projects" index="05" eyebrow="Selected work" title={<>Projects that <span className="text-lime">ship.</span></>}>
       <div className="grid gap-8 md:grid-cols-2">
         {projects.map((p, i) => (
           <ProjectCard key={p.id} p={p} i={i} />

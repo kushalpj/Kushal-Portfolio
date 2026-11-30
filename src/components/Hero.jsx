@@ -1,13 +1,13 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { FaArrowRight, FaDownload, FaGithub, FaLinkedinIn, FaEnvelope, FaChevronDown } from 'react-icons/fa6'
+import { FaArrowRight, FaGithub, FaLinkedinIn, FaEnvelope, FaChevronDown } from 'react-icons/fa6'
 import { profile } from '../data/portfolioData.js'
 
 const ease = [0.22, 1, 0.36, 1]
 
 const lines = [
-  [{ t: 'Building ' }, { t: 'Digital', c: 'text-lime' }],
-  [{ t: 'Experiences ', c: 'text-outline' }, { t: 'That' }],
-  [{ t: 'Make An ' }, { t: 'Impact.', c: 'text-violet' }],
+  [{ t: 'I Build Modern', c: 'text-fg' }],
+  [{ t: 'Websites ', c: 'text-violet' }, { t: 'That Help' }],
+  [{ t: 'Businesses ', c: 'text-lime' }, { t: 'Grow.', c: 'text-outline' }],
 ]
 
 export default function Hero() {
@@ -55,7 +55,7 @@ export default function Hero() {
             className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-lime sm:text-sm"
           >
             <span className="h-px w-10 bg-lime/60" />
-            Hello, I&apos;m Kushal P J
+            Front-End Developer | React Developer
           </motion.p>
 
           <h1 className="font-display text-[2.6rem] font-bold uppercase leading-[0.95] tracking-tight sm:text-6xl md:text-7xl xl:text-[5.5rem]">
@@ -118,15 +118,18 @@ export default function Hero() {
               }}
               className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-lime px-7 font-medium text-ink transition hover:shadow-[0_0_40px_-8px_#C4F56A]"
             >
-              Explore My Work
+              View My Work
               <FaArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden />
             </a>
             <a
-              href={profile.resume}
-              download
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+              }}
               className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-violet/50 px-7 font-medium text-violet transition hover:bg-violet hover:text-ink"
             >
-              <FaDownload aria-hidden /> Download Resume
+              <FaEnvelope aria-hidden /> Hire Me
             </a>
           </motion.div>
 

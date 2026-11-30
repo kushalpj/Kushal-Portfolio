@@ -111,9 +111,9 @@ export default function Contact() {
   return (
     <AnimatedSection
       id="contact"
-      index="06"
+      index="08"
       eyebrow="Contact"
-      title={<>Let&apos;s build something <span className="text-lime">great</span> together.</>}
+      title={<>Have a Project in Mind? <span className="text-lime">Let&apos;s Work Together.</span></>}
     >
       <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div>

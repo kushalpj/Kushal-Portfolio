@@ -5,7 +5,7 @@ import { education } from '../data/portfolioData.js'
 
 export default function Education() {
   return (
-    <AnimatedSection id="education" index="05" eyebrow="Education" title={<>My academic <span className="text-violet">path.</span></>}>
+    <AnimatedSection id="education" index="07" eyebrow="Education" title={<>My academic <span className="text-violet">path.</span></>}>
       <div className="relative">
         {/* Vertical line draws itself on scroll into view */}
         <motion.div
