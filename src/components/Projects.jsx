@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue } from 'framer-motion'
 import { FaGithub, FaArrowUpRightFromSquare } from 'react-icons/fa6'
 import AnimatedSection from './AnimatedSection.jsx'
 import { projects } from '../data/portfolioData.js'
@@ -59,6 +59,24 @@ function Visual({ kind }) {
           ))}
         </svg>
       )
+    case 'weather':
+      return (
+        <svg viewBox="0 0 400 240" className={common} role="img" aria-label="Weather forecast illustration with cloud, sun, temperature, and humidity">
+          <circle cx="128" cy="93" r="31" fill="#C4F56A" opacity=".2" />
+          <circle cx="128" cy="93" r="17" fill="#C4F56A" opacity=".85" />
+          <path
+            d="M92 159a31 31 0 0 1 4-61 43 43 0 0 1 82 9 27 27 0 0 1 2 53H92z"
+            fill="#171522"
+            {...stroke}
+          />
+          <path d="M113 176l-8 15m38-15-8 15m38-15-8 15" stroke={lime} strokeWidth="4" strokeLinecap="round" opacity=".7" />
+          <rect x="235" y="52" width="104" height="136" rx="18" fill="#171522" {...stroke} />
+          <text x="287" y="111" fill="#F4F1FA" fontSize="31" fontFamily="sans-serif" textAnchor="middle">24°</text>
+          <path d="M262 129h50" stroke="#A78BFA" strokeWidth="4" strokeLinecap="round" />
+          <path d="M276 151c0-7 11-16 11-16s11 9 11 16a11 11 0 0 1-22 0z" fill="#A78BFA" opacity=".75" />
+          <path d="M250 170h73" stroke="#A1A1AA" opacity=".35" />
+        </svg>
+      )
     default:
       return (
         <svg viewBox="0 0 400 240" className={common} role="img" aria-label="Decision tree and bar comparison chart">
@@ -79,7 +97,7 @@ function Visual({ kind }) {
   }
 }
 
-function ProjectCard({ p, i }) {
+function ProjectCard({ p, i, onComingSoon }) {
   const ref = useRef(null)
   const x = useMotionValue(-200)
   const y = useMotionValue(-200)
@@ -154,30 +172,48 @@ function ProjectCard({ p, i }) {
             ))}
           </ul>
 
-          {(p.github || p.live) && (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {p.github && (
-                <a
-                  href={p.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-5 text-sm transition hover:border-lime hover:text-lime"
+          <div className="mt-auto flex flex-wrap gap-3 pt-6">
+            {p.live ? (
+              <a
+                href={p.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-lime px-5 text-sm font-medium text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_-8px_#C4F56A]"
+              >
+                <FaArrowUpRightFromSquare aria-hidden /> Live Demo
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={onComingSoon}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-lime px-5 text-sm font-medium text-ink transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_24px_-8px_#C4F56A]"
+              >
+                <FaArrowUpRightFromSquare aria-hidden /> Live Demo
+              </button>
+            )}
+            {p.github ? (
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/15 px-5 text-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-lime hover:text-lime hover:shadow-[0_0_20px_-10px_#C4F56A]"
+              >
+                <FaGithub aria-hidden /> GitHub Repository
+              </a>
+            ) : (
+              <span title="Repository coming soon" className="inline-flex">
+                <button
+                  type="button"
+                  disabled
+                  aria-label="GitHub Repository — Repository coming soon"
+                  className="inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-full border border-white/10 px-5 text-sm text-muted/60 opacity-60"
                 >
-                  <FaGithub aria-hidden /> GitHub
-                </a>
-              )}
-              {p.live && (
-                <a
-                  href={p.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lime px-5 text-sm font-medium text-ink"
-                >
-                  <FaArrowUpRightFromSquare aria-hidden /> Live Demo
-                </a>
-              )}
-            </div>
-          )}
+                  <FaGithub aria-hidden /> GitHub Repository
+                  <span className="sr-only">Repository coming soon</span>
+                </button>
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </motion.article>
@@ -185,13 +221,39 @@ function ProjectCard({ p, i }) {
 }
 
 export default function Projects() {
+  const [toastVisible, setToastVisible] = useState(false)
+  const toastTimer = useRef(null)
+
+  useEffect(() => () => window.clearTimeout(toastTimer.current), [])
+
+  const showComingSoon = () => {
+    window.clearTimeout(toastTimer.current)
+    setToastVisible(true)
+    toastTimer.current = window.setTimeout(() => setToastVisible(false), 2600)
+  }
+
   return (
     <AnimatedSection id="projects" index="05" eyebrow="Selected work" title={<>Projects that <span className="text-lime">ship.</span></>}>
       <div className="grid gap-8 md:grid-cols-2">
         {projects.map((p, i) => (
-          <ProjectCard key={p.id} p={p} i={i} />
+          <ProjectCard key={p.id} p={p} i={i} onComingSoon={showComingSoon} />
         ))}
       </div>
+      <AnimatePresence>
+        {toastVisible && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 rounded-full border border-white/10 bg-panel px-5 py-3 text-sm text-fg shadow-xl"
+          >
+            Live demo coming soon!
+          </motion.div>
+        )}
+      </AnimatePresence>
     </AnimatedSection>
   )
 }

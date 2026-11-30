@@ -10,7 +10,7 @@ const lines = [
   [{ t: 'Websites ', c: 'text-violet' }, { t: 'That Help' }],
   [{ t: 'Businesses ', c: 'text-lime' }, { t: 'Grow.', c: 'text-outline' }],
 ]
-const rotatingRoles = ['Frontend Developer', 'React Developer', 'Web Developer']
+const rotatingRoles = profile.roles
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion()
@@ -133,7 +133,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.95, ease }}
             className="mt-6 inline-flex min-h-9 items-center rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-fg/90 sm:text-sm"
-            aria-label="Frontend Developer, React Developer, Web Developer"
+            aria-label={rotatingRoles.join(', ')}
           >
             <span className="mr-2 text-muted">Role:</span>
             <span aria-live="off">{typedRole}</span>

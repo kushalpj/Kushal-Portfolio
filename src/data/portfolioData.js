@@ -1,7 +1,6 @@
 // Single source of truth for all portfolio content.
 // Only information supplied by Kushal is used here — nothing is invented.
-// To show GitHub / Live Demo buttons on a project, add `github` and/or `live`
-// URLs to that project. Buttons render only when a URL is present.
+// Project links are optional; cards display an explicit coming-soon state when absent.
 
 export const profile = {
   name: 'Kushal P J',
@@ -15,8 +14,11 @@ export const profile = {
   // Place the resume PDF at /public/resume.pdf (see README).
   resume: '/resume.pdf',
   roles: [
-    'Front-End Developer',
+    'Frontend Developer',
     'React Developer',
+    'Web Developer',
+    'Full Stack Developer',
+    'Django Developer',
   ],
   heroText:
     "I'm a passionate developer focused on building responsive, user-friendly web applications and modern websites. I enjoy transforming ideas into practical digital experiences using React and modern web technologies.",
@@ -197,6 +199,26 @@ export const projects = [
     ],
     tech: ['Python', 'Scikit-learn', 'Machine Learning'],
     features: [],
+  },
+  {
+    id: 'weather-forecast',
+    title: 'Weather Forecast Application',
+    kicker: 'Full-Stack Web Development',
+    visual: 'weather',
+    description: [
+      'Developed a weather forecasting application using React and Django. The application integrates weather API data to display real-time weather information and provides users with a simple and user-friendly interface to check weather conditions.',
+    ],
+    tech: ['React.js', 'Python', 'Django', 'REST API', 'HTML', 'CSS', 'JavaScript'],
+    features: [
+      'Search weather by city name',
+      'Display current weather conditions',
+      'Show temperature and humidity',
+      'Display weather conditions and location details',
+      'React frontend integrated with Django backend',
+      'API-based weather data retrieval',
+    ],
+    live: 'https://wheather-app-41h7.onrender.com/',
+    github: 'https://github.com/kushalpj/Wheather-App',
   },
 ]
 
