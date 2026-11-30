@@ -1,4 +1,5 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { FaArrowRight, FaGithub, FaLinkedinIn, FaEnvelope, FaChevronDown } from 'react-icons/fa6'
 import { profile } from '../data/portfolioData.js'
 
@@ -9,8 +10,48 @@ const lines = [
   [{ t: 'Websites ', c: 'text-violet' }, { t: 'That Help' }],
   [{ t: 'Businesses ', c: 'text-lime' }, { t: 'Grow.', c: 'text-outline' }],
 ]
+const rotatingRoles = ['Frontend Developer', 'React Developer', 'Web Developer']
 
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion()
+  const [typedRole, setTypedRole] = useState(rotatingRoles[0])
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setTypedRole(rotatingRoles[0])
+      return undefined
+    }
+
+    let wordIndex = 0
+    let characterIndex = rotatingRoles[0].length
+    let deleting = true
+    let timeoutId
+
+    const tick = () => {
+      const currentRole = rotatingRoles[wordIndex]
+
+      if (deleting) {
+        characterIndex -= 1
+        setTypedRole(currentRole.slice(0, characterIndex))
+        if (characterIndex === 0) {
+          deleting = false
+          wordIndex = (wordIndex + 1) % rotatingRoles.length
+        }
+      } else {
+        characterIndex += 1
+        setTypedRole(rotatingRoles[wordIndex].slice(0, characterIndex))
+        if (characterIndex === rotatingRoles[wordIndex].length) deleting = true
+      }
+
+      const delay =
+        characterIndex === 0 ? 240 : deleting && characterIndex === currentRole.length ? 1500 : deleting ? 55 : 85
+      timeoutId = window.setTimeout(tick, delay)
+    }
+
+    timeoutId = window.setTimeout(tick, 1500)
+    return () => window.clearTimeout(timeoutId)
+  }, [shouldReduceMotion])
+
   // Subtle mouse parallax (disabled automatically for reduced motion via MotionConfig + no pointer on touch)
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
@@ -20,6 +61,7 @@ export default function Hero() {
   const ringY = useTransform(sy, (v) => v * 22)
 
   const onMove = (e) => {
+    if (shouldReduceMotion || e.pointerType !== 'mouse') return
     const r = e.currentTarget.getBoundingClientRect()
     mx.set((e.clientX - r.left) / r.width - 0.5)
     my.set((e.clientY - r.top) / r.height - 0.5)
@@ -35,13 +77,13 @@ export default function Hero() {
       <div aria-hidden className="grid-pattern absolute inset-0" />
       <motion.div
         aria-hidden
-        animate={{ x: [0, 40, 0], y: [0, -30, 0] }}
+        animate={shouldReduceMotion ? undefined : { x: [0, 40, 0], y: [0, -30, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute -left-24 top-24 h-80 w-80 rounded-full bg-violet/25 blur-[110px]"
       />
       <motion.div
         aria-hidden
-        animate={{ x: [0, -30, 0], y: [0, 40, 0] }}
+        animate={shouldReduceMotion ? undefined : { x: [0, -30, 0], y: [0, 40, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-lime/10 blur-[110px]"
       />
@@ -55,7 +97,7 @@ export default function Hero() {
             className="mb-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.25em] text-lime sm:text-sm"
           >
             <span className="h-px w-10 bg-lime/60" />
-            Front-End Developer | React Developer
+            Hello, I&apos;m Kushal P J
           </motion.p>
 
           <h1 className="font-display text-[2.6rem] font-bold uppercase leading-[0.95] tracking-tight sm:text-6xl md:text-7xl xl:text-[5.5rem]">
@@ -86,23 +128,22 @@ export default function Hero() {
             {profile.heroText}
           </motion.p>
 
-          <motion.ul
-            initial="hidden"
-            animate="show"
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 1.25 } } }}
-            className="mt-6 flex flex-wrap gap-2"
-            aria-label="Roles"
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.95, ease }}
+            className="mt-6 inline-flex min-h-9 items-center rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-fg/90 sm:text-sm"
+            aria-label="Frontend Developer, React Developer, Web Developer"
           >
-            {profile.roles.map((r) => (
-              <motion.li
-                key={r}
-                variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs text-fg/90 sm:text-sm"
-              >
-                {r}
-              </motion.li>
-            ))}
-          </motion.ul>
+            <span className="mr-2 text-muted">Role:</span>
+            <span aria-live="off">{typedRole}</span>
+            <motion.span
+              aria-hidden
+              animate={shouldReduceMotion ? undefined : { opacity: [1, 0, 1] }}
+              transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+              className="ml-1 h-4 w-px bg-lime"
+            />
+          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -127,7 +168,7 @@ export default function Hero() {
                 e.preventDefault()
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
               }}
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-violet/50 px-7 font-medium text-violet transition hover:bg-violet hover:text-ink"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-violet/50 px-7 font-medium text-violet transition-[color,background-color,box-shadow,transform] duration-300 hover:bg-violet hover:text-ink hover:shadow-[0_0_30px_-10px_rgba(167,139,250,0.65)]"
             >
               <FaEnvelope aria-hidden /> Hire Me
             </a>
@@ -161,13 +202,13 @@ export default function Hero() {
         <div className="relative mx-auto hidden aspect-square w-full max-w-md md:block">
           <motion.div style={{ x: ringX, y: ringY }} className="absolute inset-0">
             <motion.div
-              animate={{ rotate: 360 }}
+              animate={shouldReduceMotion ? undefined : { rotate: 360 }}
               transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
               className="absolute inset-4 rounded-full border border-dashed border-violet/40"
               aria-hidden
             />
             <motion.div
-              animate={{ rotate: -360 }}
+              animate={shouldReduceMotion ? undefined : { rotate: -360 }}
               transition={{ duration: 45, repeat: Infinity, ease: 'linear' }}
               className="absolute inset-16 rounded-[38%] border border-lime/30"
               aria-hidden
@@ -194,7 +235,7 @@ export default function Hero() {
                 </svg>
 
                 <motion.div
-                  animate={{ scale: [1, 1.08, 1] }}
+                  animate={shouldReduceMotion ? undefined : { scale: [1, 1.04, 1] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                   className="absolute left-1/2 top-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-violet/40 bg-gradient-to-br from-violet/30 via-panel to-lime/10 shadow-[0_0_55px_-12px_rgba(167,139,250,0.75)]"
                 >
@@ -210,7 +251,7 @@ export default function Hero() {
                 ].map(({ label, className, delay }) => (
                   <motion.div
                     key={label}
-                    animate={{ y: [0, -5, 0] }}
+                    animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
                     transition={{ duration: 3.5, delay, repeat: Infinity, ease: 'easeInOut' }}
                     className={`absolute ${className} rounded-full border border-white/10 bg-ink/70 px-3 py-1.5 font-mono text-[9px] tracking-[0.2em] text-fg/80`}
                   >
@@ -219,13 +260,13 @@ export default function Hero() {
                 ))}
 
                 <motion.span
-                  animate={{ scale: [0.7, 1.2, 0.7], opacity: [0.4, 1, 0.4] }}
+                  animate={shouldReduceMotion ? undefined : { scale: [0.7, 1.2, 0.7], opacity: [0.4, 1, 0.4] }}
                   transition={{ duration: 2.4, repeat: Infinity }}
                   className="absolute left-[27%] top-[48%] h-2 w-2 rounded-full bg-lime shadow-[0_0_14px_#C4F56A]"
                   aria-hidden
                 />
                 <motion.span
-                  animate={{ scale: [0.7, 1.2, 0.7], opacity: [0.4, 1, 0.4] }}
+                  animate={shouldReduceMotion ? undefined : { scale: [0.7, 1.2, 0.7], opacity: [0.4, 1, 0.4] }}
                   transition={{ duration: 2.4, delay: 1, repeat: Infinity }}
                   className="absolute right-[25%] top-[56%] h-2 w-2 rounded-full bg-violet shadow-[0_0_14px_#A78BFA]"
                   aria-hidden
@@ -233,13 +274,13 @@ export default function Hero() {
               </div>
             </motion.div>
             <motion.span
-              animate={{ y: [0, -14, 0] }}
+              animate={shouldReduceMotion ? undefined : { y: [0, -14, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
               className="absolute right-6 top-10 h-5 w-5 rotate-45 bg-lime"
               aria-hidden
             />
             <motion.span
-              animate={{ y: [0, 16, 0] }}
+              animate={shouldReduceMotion ? undefined : { y: [0, 16, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
               className="absolute bottom-12 left-2 h-8 w-8 rounded-full border-2 border-violet"
               aria-hidden
@@ -261,7 +302,10 @@ export default function Hero() {
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted sm:flex"
       >
         Scroll
-        <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 1.6, repeat: Infinity }}>
+        <motion.span
+          animate={shouldReduceMotion ? undefined : { y: [0, 6, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity }}
+        >
           <FaChevronDown aria-hidden />
         </motion.span>
       </motion.a>

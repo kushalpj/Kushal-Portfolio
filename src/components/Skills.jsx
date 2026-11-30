@@ -32,6 +32,11 @@ const iconColors = {
   perplexity: 'text-[#20B8CD]', antigravity: 'text-[#4285F4]',
 }
 
+const skillReveal = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+}
+
 export default function Skills() {
   return (
     <AnimatedSection id="skills" index="02" eyebrow="Technical skills" title={<>Tools I <span className="text-lime">build</span> with.</>}>
@@ -67,20 +72,27 @@ export default function Skills() {
                 </span>
                 <h3 className="font-display text-xl font-semibold">{cat.title}</h3>
               </div>
-              <ul className="flex flex-wrap gap-2">
+              <motion.ul
+                variants={stagger(0.035)}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: '-40px' }}
+                className="flex flex-wrap gap-2"
+              >
                 {cat.skills.map((s) => {
                   const Icon = icons[s.icon] || FaCode
                   return (
-                    <li
+                    <motion.li
                       key={s.name}
+                      variants={skillReveal}
                       className="group/skill flex items-center gap-2 rounded-full border border-white/10 bg-ink/60 px-3.5 py-2 text-sm text-fg/90 transition-colors hover:border-lime/60 hover:text-lime"
                     >
                       <Icon className={`${iconColors[s.icon] || 'text-muted'} transition-transform duration-300 group-hover/skill:scale-125`} aria-hidden />
                       {s.name}
-                    </li>
+                    </motion.li>
                   )
                 })}
-              </ul>
+              </motion.ul>
             </motion.li>
           )
         })}

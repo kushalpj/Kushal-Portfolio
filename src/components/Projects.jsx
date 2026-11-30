@@ -89,6 +89,7 @@ function ProjectCard({ p, i }) {
   const border = useMotionTemplate`radial-gradient(240px circle at ${x}px ${y}px, #C4F56A, #A78BFA 45%, transparent 75%)`
 
   const onMove = (e) => {
+    if (e.pointerType !== 'mouse' || !ref.current) return
     const r = ref.current.getBoundingClientRect()
     x.set(e.clientX - r.left)
     y.set(e.clientY - r.top)
@@ -104,7 +105,7 @@ function ProjectCard({ p, i }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.8, delay: (i % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -8 }}
+      whileHover={{ y: -5, transition: { duration: 0.22, ease: 'easeOut' } }}
       className={`group relative rounded-[2rem] p-px ${offset}`}
     >
       <motion.div
