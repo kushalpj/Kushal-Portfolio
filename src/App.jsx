@@ -17,7 +17,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
+        className="skip-link"
       >
         Skip to content
       </a>
@@ -25,10 +25,10 @@ export default function App() {
       <main id="main">
         <Hero />
         <About />
-        <Skills />
-        <Services />
-        <Experience />
         <Projects />
+        <Services />
+        <Skills />
+        <Experience />
         <WorkProcess />
         <Education />
         <Contact />

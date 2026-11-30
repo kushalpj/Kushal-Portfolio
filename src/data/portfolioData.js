@@ -27,12 +27,8 @@ export const profile = {
 export const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Work' },
   { id: 'services', label: 'Services' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'process', label: 'Process' },
-  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -52,7 +48,7 @@ export const about = {
   // Every figure below is derived from the supplied resume content.
   stats: [
     { value: '8.3', label: 'CGPA / 10' },
-    { value: '4', label: 'Projects built' },
+    { value: '5', label: 'Projects built' },
     { value: '4', label: 'ML models compared' },
     { value: '2026', label: 'Graduation' },
   ],
